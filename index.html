@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Solanter: limpieza y mantenimiento de placas solares en Murcia</title>
-<meta name="claude:search" content="Web comercial de Solanter, limpieza y mantenimiento de placas solares en la Región de Murcia. Portada interactiva en la que se limpia el polvo de un panel con un cepillo, calculadora de precio y de energía perdida, servicios, revisión y reparación, método, preguntas frecuentes y formulario para pedir presupuesto. Azul marino, ámbar y ocre.">
+<meta name="claude:search" content="Web comercial de Solanter, limpieza y mantenimiento de placas solares en la Región de Murcia. Portada interactiva en la que se limpia el polvo de un panel con un cepillo, semáforo diario del polvo por municipios, calculadora de precio y de energía perdida, servicios, revisión y reparación, método, preguntas frecuentes y formulario para pedir presupuesto. Azul marino, ámbar y ocre.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Limpieza de placas solares, revisión de la instalación y presupuesto de reparación en viviendas, naves y plantas de la Región de Murcia. Calcula el precio en un minuto.">
 <!-- Quitar esta línea cuando la web tenga contacto, aviso legal y dominio propio -->
@@ -26,10 +26,10 @@
 <header class="cab">
   <a href="#inicio" class="logo"><img src="img/solanter-fondo-oscuro.svg" alt="Solanter" width="166" height="20"></a>
   <nav aria-label="Principal">
+    <a href="#semaforo" id="ver-polvo" hidden>Semáforo del polvo</a>
     <a href="#servicios">Servicios</a>
     <a href="#revision">Revisión y reparación</a>
-    <a href="#metodo">Cómo limpiamos</a>
-    <a href="#preguntas">Preguntas</a>
+    <a href="#seguridad">Seguridad</a>
   </nav>
   <a class="btn ambar" href="#contacto">Pedir presupuesto</a>
 </header>
@@ -46,6 +46,36 @@
   <div class="hero-pie">
     <p><span id="pista">Arrastra el cepillo y limpia el resto.</span> <output id="limpio"></output></p>
     <button type="button" id="todo">Limpiar todo</button>
+  </div>
+</section>
+
+<section class="sem" id="semaforo" hidden>
+  <div class="ancho">
+    <h2>Semáforo del polvo: cómo están hoy las placas de tu municipio</h2>
+    <p class="aviso" id="aviso" hidden></p>
+    <div class="sem-rejilla">
+      <div class="sem-mapa">
+        <svg id="mapa" role="img" aria-label="Mapa de la Región de Murcia por municipios, coloreado según el polvo estimado"></svg>
+        <ul id="leyenda"></ul>
+      </div>
+      <div class="sem-ficha">
+        <label for="municipio-polvo">Elige tu municipio</label>
+        <select id="municipio-polvo"></select>
+        <div class="sem-estado" aria-live="polite">
+          <i id="p-disco"></i>
+          <div><p id="p-estado"></p><p id="p-consejo"></p></div>
+        </div>
+        <dl>
+          <div><dt>Pérdida estimada por polvo</dt><dd id="p-perdida"></dd></div>
+          <div><dt>Última lluvia que las lavó</dt><dd id="p-lluvia"></dd></div>
+          <div><dt>Última calima</dt><dd id="p-calima"></dd></div>
+        </dl>
+        <ul id="p-prev" aria-label="Próximos días"></ul>
+        <div class="acciones"><button type="button" class="btn marino" id="compartir">Compartir</button><button type="button" class="btn claro" id="guardar">Guardar imagen</button></div>
+        <p id="e-polvo" role="status"></p>
+      </div>
+    </div>
+    <p class="pie-calc">Es una estimación del <span id="fecha-polvo"></span>, no una medición. Sale de los pronósticos públicos de polvo y lluvia de la NOAA y supone que la última lluvia de 5 mm dejó la placa limpia. No ve lo que pasa en tu tejado: pájaros, obras o un camino de tierra ensucian mucho más. La NOAA no avala esta web. Mapa: IGN.</p>
   </div>
 </section>
 
@@ -204,13 +234,52 @@
   </div>
 </section>
 
+<section class="seg" id="seguridad">
+  <div class="ancho">
+    <h2>Seguridad y papeles, antes de subir a tu cubierta</h2>
+    <p class="entrada">Si tienes una empresa o una planta, la prevención también te toca a ti. Por eso te entregamos la documentación antes de empezar y no el día del trabajo.</p>
+    <div class="seg-rejilla">
+      <div class="carpeta">
+        <h3>Lo que recibes por escrito</h3>
+        <ul>
+          <li><b>Evaluación de riesgos</b> y plan de prevención para tu trabajo</li>
+          <li><b>Formación</b> en prevención y trabajo en altura de cada persona que vaya</li>
+          <li><b>Seguro de responsabilidad civil</b>, con el certificado de la póliza</li>
+          <li><b>Seguridad Social</b>: alta de los trabajadores y justificante de estar al corriente</li>
+          <li><b>Coordinación de actividades</b> (CAE), por correo o en la plataforma que uses</li>
+        </ul>
+      </div>
+      <div>
+        <svg viewBox="0 0 560 300" role="img" aria-label="Operario con casco y arnés atado a una línea de vida sobre una cubierta con placas">
+          <path d="M0 0h560v300H0z" fill="#B9C9D6"/><path d="M0 214 470 96l90 40v164H0z" fill="#8FA3B4"/><path d="M0 214 470 96v14L0 230z" fill="#fff"/>
+          <g transform="rotate(-14.1 0 214)"><g fill="#0B2545"><path d="M40 172h84v36H40zM130 172h84v36h-84zM332 172h84v36h-84z"/></g><path d="M82 172v36M172 172v36M374 172v36M40 190h84M130 190h84M332 190h84" stroke="#4A6B95" stroke-width="2"/></g>
+          <path d="M20 160v50M452 48v54" stroke="#0B2545" stroke-width="7"/><path d="M20 164 452 52" stroke="#C4342B" stroke-width="4"/>
+          <path d="M262 100q22 10 26 36" stroke="#C4342B" stroke-width="4" fill="none"/><circle cx="262" cy="101" r="6" fill="#C4342B"/>
+          <path d="m272 176-8-34h36l4 26-6 32h-14l4-26-6 28h-14z" fill="#0B2545" transform="translate(0 -46)"/>
+          <path d="M264 98h36l3 34h-40z" fill="#F5A300" transform="translate(0 -4)"/><path d="m266 96 32 32m0-32-32 32" stroke="#C4342B" stroke-width="5"/>
+          <path d="m298 102 40 24" stroke="#F5A300" stroke-width="12" stroke-linecap="round"/><path d="m318 92 66 64" stroke="#fff" stroke-width="6"/><path d="m372 162 26-20" stroke="#F5A300" stroke-width="13"/>
+          <circle cx="282" cy="76" r="13" fill="#D9A27C"/><path d="M266 74a16 16 0 0 1 32 0h6v5h-38z" fill="#fff"/>
+        </svg>
+        <h3>Lo que no hacemos nunca</h3>
+        <ul class="nunca">
+          <li>Subir sin arnés ni línea de vida cuando hay riesgo de caída.</li>
+          <li>Mandar a una persona sola a trabajar en altura.</li>
+          <li>Trabajar con viento fuerte, lluvia o tormenta.</li>
+          <li>Dejar paso por debajo mientras limpiamos: esa zona se acota.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fuente-seg">La coordinación entre empresas la regulan el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292#a24">artículo 24 de la Ley de Prevención de Riesgos Laborales</a> y el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2004-1848">Real Decreto 171/2004</a>.</p>
+  </div>
+</section>
+
 <section class="paso">
   <div class="ancho">
     <h2>Qué pasa desde que nos escribes</h2>
     <ol>
       <li><h3>Nos cuentas qué tienes</h3><p>Número de placas, dónde están y, si puedes, un par de fotos.</p></li>
       <li><h3>Te damos un precio cerrado</h3><p>Por escrito, con lo que incluye. Si hace falta verlo antes, vamos.</p></li>
-      <li><h3>Limpiamos con la placa fría</h3><p>Acordamos el día. En tejados, con los medios de seguridad que pida la cubierta.</p></li>
+      <li><h3>Limpiamos con la placa fría</h3><p>Acordamos el día. Antes te mandamos la documentación de seguridad.</p></li>
       <li><h3>Ves el resultado</h3><p>Te enviamos fotos de antes y después, lo que hemos visto en la revisión y, si hace falta, presupuesto de reparación.</p></li>
     </ol>
   </div>
@@ -271,5 +340,6 @@
 </footer>
 <script src="js/config.js"></script>
 <script src="js/app.js"></script>
+<script src="js/semaforo.js"></script>
 </body>
 </html>
