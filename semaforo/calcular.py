@@ -5,6 +5,7 @@ Datos públicos de la NOAA (sin clave):
   - GFS: lluvia acumulada en 24 horas.
 Modelo: Coello y Boyle (2019), el mismo que implementa pvlib.soiling.hsu.
 La lluvia de 5 mm o más deja la placa limpia; la de 1 a 5 mm quita parte.
+Si llueve con calima es barro: no lava y ensucia más.
 
 Lee  municipios.json (id, nombre, lat, lon) e historico.json (días ya descargados).
 Escribe historico.json y ../datos/semaforo.json.
@@ -28,6 +29,7 @@ DIAS, PREVISION = 90, 3
 HORAS = (6, 12, 18, 24)
 LAVA, ENJUAGA = 5.0, 1.0            # mm en un día
 V10, V25 = 0.004, 0.0009            # m/s, velocidades de depósito de pvlib
+ARRASTRE = 5e5                      # polvo en el agua de lluvia frente al del aire, en volumen (valor aproximado)
 CALIMA = 20.0                       # µg/m3 de polvo mineral, media del día
 VERDE, ROJO = 1.0, 2.5              # % de pérdida estimada
 # El modelo global no ve el polvo local (tráfico, obras, campo). Se suma este fondo de
@@ -124,9 +126,11 @@ def perdida(masa):
 def pasar(masa, h, i):
     """Masa de suciedad (g/m2) tras un día."""
     mm = h["mm"][i]
-    if mm >= LAVA:
+    if h["polvo"][i] >= CALIMA:  # lluvia de barro: no lava y deja el polvo que arrastra (lo traen los primeros mm)
+        masa += ARRASTRE * h["polvo"][i] * 1e-6 * min(mm, LAVA) / 1000
+    elif mm >= LAVA:
         masa = 0.0
-    elif mm >= ENJUAGA and h["polvo"][i] < CALIMA:  # con calima, la lluvia floja es barro
+    elif mm >= ENJUAGA:
         masa *= 0.6
     grueso = max(0.0, h["pm10"][i] - h["pm25"][i]) + FONDO
     return masa + (grueso * V10 + h["pm25"][i] * V25) * 86400e-6 * INCLINACION
@@ -164,7 +168,7 @@ def main():
             masa = pasar(masa, h, i)
             serie.append(perdida(masa))
         claves = list(hist)
-        lavado = next((k for k in reversed(claves) if hist[k]["mm"][i] >= LAVA), None)
+        lavado = next((k for k in reversed(claves) if hist[k]["mm"][i] >= LAVA and hist[k]["polvo"][i] < CALIMA), None)
         calima = next((k for k in reversed(claves) if hist[k]["polvo"][i] >= CALIMA), None)
         dias = []
         for s, h in enumerate(prev, 1):
