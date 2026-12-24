@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install eccodes==2.50.2 numpy
+      - run: pip install eccodes==2.51.0 numpy
       - run: python semaforo/calcular.py
       - name: Guardar y volver a publicar la web
         env:
