@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/solanter-icono.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <a class="saltar" href="#calculadora">Saltar a la calculadora</a>
@@ -26,7 +26,7 @@
 <header class="cab">
   <a href="#inicio" class="logo"><img src="img/solanter-fondo-oscuro.svg" alt="Solanter" width="166" height="20"></a>
   <nav aria-label="Principal">
-    <a href="#semaforo" id="ver-polvo" hidden>Semáforo del polvo</a>
+    <a href="#semaforo">Semáforo del polvo</a>
     <a href="#servicios">Servicios</a>
     <a href="#revision">Revisión y reparación</a>
     <a href="#seguridad">Seguridad</a>
@@ -41,7 +41,8 @@
   <div class="hero-txt">
     <h1>Limpieza y mantenimiento de placas solares en Murcia</h1>
     <p>Quitamos el polvo y la calima, revisamos el cableado y la instalación, y te pasamos presupuesto si hay que reparar o cambiar alguna placa.</p>
-    <a class="btn ambar grande" href="#calculadora">Calcular mi precio</a>
+    <div class="hero-btn"><a class="btn ambar grande" href="#calculadora">Calcular mi precio</a>
+    <a class="btn linea grande" href="#semaforo">Ver el semáforo del polvo</a></div>
   </div>
   <div class="hero-pie">
     <p><span id="pista">Arrastra el cepillo y limpia el resto.</span> <output id="limpio"></output></p>
@@ -49,11 +50,12 @@
   </div>
 </section>
 
-<section class="sem" id="semaforo" hidden>
+<section class="sem" id="semaforo">
   <div class="ancho">
     <h2>Semáforo del polvo: cómo están hoy las placas de tu municipio</h2>
     <p class="aviso" id="aviso" hidden></p>
-    <div class="sem-rejilla">
+    <p id="sem-espera">Cargando el mapa de hoy…</p>
+    <div class="sem-rejilla" hidden>
       <div class="sem-mapa">
         <svg id="mapa" role="img" aria-label="Mapa de la Región de Murcia por municipios, coloreado según el polvo estimado"></svg>
         <ul id="leyenda"></ul>
@@ -75,7 +77,7 @@
         <p id="e-polvo" role="status"></p>
       </div>
     </div>
-    <p class="pie-calc">Es una estimación del <span id="fecha-polvo"></span>, no una medición. Sale de los pronósticos públicos de polvo y lluvia de la NOAA y supone que la última lluvia de 5 mm dejó la placa limpia. No ve lo que pasa en tu tejado: pájaros, obras o un camino de tierra ensucian mucho más. La NOAA no avala esta web. Mapa: IGN.</p>
+    <p id="sem-nota" hidden class="pie-calc">Es una estimación del <span id="fecha-polvo"></span>, no una medición. Sale de los pronósticos públicos de polvo y lluvia de la NOAA y supone que la última lluvia de 5 mm dejó la placa limpia. No ve lo que pasa en tu tejado: pájaros, obras o un camino de tierra ensucian mucho más. La NOAA no avala esta web. Mapa: IGN.</p>
   </div>
 </section>
 
@@ -128,7 +130,7 @@
         <a class="btn marino" href="#contacto" id="pasar">Pedir presupuesto con estos datos</a>
       </div>
     </div>
-    <p class="pie-calc">Cálculo orientativo, sin IVA, con placas de 450 W y 1.600 kWh al año por kWp. El precio final depende del acceso, la altura y el agua disponible. Un panel sucio puede perder entre un 10 y un 30&nbsp;% según <a href="https://www.repsol.es/particulares/asesoramiento-consumo/como-limpiar-placas-solares/">Repsol</a>; con suciedad ligera la pérdida es menor.</p>
+    <p class="pie-calc">Cálculo orientativo con placas de 450 W y 1.600 kWh al año por kWp. El precio final depende del acceso, la altura y el agua disponible. Un panel sucio puede perder entre un 10 y un 30&nbsp;% según <a href="https://www.repsol.es/particulares/asesoramiento-consumo/como-limpiar-placas-solares/">Repsol</a>; con suciedad ligera la pérdida es menor.</p>
   </div>
 </section>
 
@@ -148,7 +150,7 @@
       </svg>
       <h3>Viviendas</h3>
       <p>Tejados con autoconsumo, desde unas pocas placas. Se limpia desde el suelo con pértiga siempre que la altura lo permite.</p>
-      <p class="precio">De 5 a 10 € por placa, mínimo 90 €</p>
+      <p class="precio"><span id="pv"></span></p>
     </article>
     <article>
       <svg viewBox="0 0 420 270" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
@@ -162,7 +164,7 @@
       </svg>
       <h3>Naves y fincas</h3>
       <p>Industria, cooperativas y explotaciones agrícolas. Nos ajustamos a tu horario para no parar la actividad.</p>
-      <p class="precio">De 3 a 5 € por placa</p>
+      <p class="precio"><span id="pn"></span></p>
     </article>
     <article>
       <svg viewBox="0 0 420 270" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
@@ -306,7 +308,9 @@
     <div>
       <h2>Pide tu presupuesto</h2>
       <p id="cont-intro">Rellena estos datos y te preparamos el mensaje. Nada se guarda en esta web.</p>
+      <p id="pronto">Todavía no hemos empezado a trabajar. El teléfono y el correo aparecerán aquí el día que abramos.</p>
       <p id="directo"></p>
+      <p data-legal hidden class="priv">Usaremos tus datos solo para prepararte el presupuesto. <a href="privacidad.html">Privacidad</a></p>
     </div>
     <form id="fcont">
       <fieldset class="todo"><legend>¿Qué necesitas?</legend><div class="opciones">
@@ -317,7 +321,7 @@
       <div class="campo"><label for="nombre">Nombre</label><input id="nombre" autocomplete="name" required></div>
       <div class="campo"><label for="municipio">Municipio</label><input id="municipio" autocomplete="address-level2" required></div>
       <div class="campo"><label for="lugar">Tipo de instalación</label><select id="lugar"><option value="vivienda">Vivienda</option><option value="nave" selected>Nave o finca</option><option value="planta">Planta en suelo</option></select></div>
-      <div class="campo"><label for="placas">Número de placas</label><input id="placas" type="number" inputmode="numeric" min="1" value="300" required></div>
+      <div class="campo"><label for="n-placas">Número de placas</label><input id="n-placas" type="number" inputmode="numeric" min="1" value="300" required></div>
       <div class="campo todo"><label for="nota">Algo que debamos saber (opcional)</label><textarea id="nota" rows="3" placeholder="Altura, acceso, toma de agua, avería que has notado"></textarea></div>
       <button class="btn marino" type="submit">Preparar mensaje</button>
       <div class="todo" id="listo" hidden>
@@ -335,11 +339,14 @@
   <div class="ancho">
     <img src="img/solanter-fondo-oscuro.svg" alt="Solanter" width="250" height="30">
     <p>Limpieza y mantenimiento solar en la Región de Murcia</p>
+    <a data-legal hidden href="aviso-legal.html">Aviso legal</a>
+    <a data-legal hidden href="privacidad.html">Privacidad</a>
     <a href="#inicio">Volver arriba</a>
   </div>
 </footer>
-<script src="js/config.js"></script>
-<script src="js/app.js"></script>
-<script src="js/semaforo.js"></script>
+<script src="js/config.js?v=3"></script>
+<script src="js/legal.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
+<script src="js/semaforo.js?v=3"></script>
 </body>
 </html>

@@ -153,18 +153,23 @@ const aRango = n => { const [a, b] = TOPE[val("tipo")]; return 100 * Math.log(Ma
 const deRango = r => { const [a, b] = TOPE[val("tipo")], n = a * (b / a) ** (r / 100), e = n < 50 ? 1 : n < 500 ? 10 : n < 5000 ? 50 : 500; return Math.round(n / e) * e; };
 const euro = n => n.toFixed(2).replace(".", ",");
 
+const con = t => 1 + (C.iva[t] || 0) / 100;
+const corto = n => Number.isInteger(+n.toFixed(2)) ? String(Math.round(n)) : euro(n);
+const tarifa = t => { const [a, b] = C.precios[t].map(x => corto(x * con(t))), m = C.minimo[t]; return `De ${a} a ${b} € por placa, ${C.iva[t] ? "IVA incluido" : "sin IVA"}.${m ? ` Mínimo por visita: ${corto(m * con(t))} €.` : ""}`; };
+$("pv").textContent = tarifa("vivienda"); $("pn").textContent = tarifa("nave");
+
 function calcular() {
-  const tipo = val("tipo"), n = Math.max(0, Math.floor(+$("num").value || 0)), p = C.precios[tipo], v = +val("vez"), min = C.minimo[tipo] || 0;
+  const tipo = val("tipo"), n = Math.max(0, Math.floor(+$("num").value || 0)), p = C.precios[tipo]?.map(x => x * con(tipo)), v = +val("vez"), min = (C.minimo[tipo] || 0) * con(tipo);
   const de = p && Math.max(min, p[0] * n) * v, a = p && Math.max(min, p[1] * n) * v;
   const luz = parseFloat($("luz").value.replace(",", ".")) || 0, kwp = n * C.kwpPorPlaca, kwh = kwp * C.kwhPorKwp * val("suc") / 100;
   $("r-precio").textContent = !n ? "Pon tus placas" : p ? de === a ? `${nf(de)}\u00a0€` : `${nf(de)} a ${nf(a)}\u00a0€` : "Precio a medida";
-  $("r-nota").textContent = !n ? "" : p ? `Entre ${p[0]} y ${p[1]} € por placa.${min ? ` Mínimo de ${min} € por visita.` : ""}` : `Tu planta ronda los ${kwp >= 1000 ? (kwp / 1000).toFixed(1).replace(".", ",") + " MW" : nf(kwp) + " kW"}. Lo calculamos por MW, según filas, accesos y agua.`;
+  $("r-nota").textContent = !n ? "" : p ? tarifa(tipo) : `Tu planta ronda los ${kwp >= 1000 ? (kwp / 1000).toFixed(1).replace(".", ",") + " MW" : nf(kwp) + " kW"}. Lo calculamos por MW, según filas, accesos y agua.`;
   $("r-kwh").textContent = `${nf(red(kwh))} kWh`;
   $("r-eur").textContent = luz ? `Son unos ${nf(red(kwh * luz))} € al año a ${euro(luz)} € el kWh.` : "Pon el valor del kWh para verlo en euros.";
   $("r-tit").textContent = v === 1 ? "Una limpieza te costaría" : "Dos limpiezas al año te costarían";
   const pierde = kwh * luz;
   $("r-ver").textContent = !n || !luz || !p ? "" : pierde > a ? "Pierdes más de lo que cuesta limpiar." : pierde < de ? "Pierdes menos de lo que cuesta limpiar. Puedes esperar." : "Está en el límite. Mándanos una foto y te decimos si merece la pena.";
-  $("lugar").value = tipo; if (n) $("placas").value = n;
+  $("lugar").value = tipo; if (n) $("n-placas").value = n;
 }
 document.querySelectorAll("input[name=tipo]").forEach(r => r.addEventListener("change", () => {
   const t = val("tipo"); $("num").value = INICIO[t]; $("luz").value = euro(C.precioLuz[t]); $("rango").value = aRango(INICIO[t]); calcular();
@@ -177,20 +182,22 @@ $("fcalc").addEventListener("submit", e => e.preventDefault());
 $("rango").value = aRango(+$("num").value); calcular();
 
 /* ---------- Contacto ---------- */
+$("pronto").hidden = !!(C.telefono || C.whatsapp || C.email);
 const enlace = (txt, href) => { const a = document.createElement("a"); a.className = "btn marino"; a.textContent = txt; a.href = href; return a; };
-if (C.telefono) { const a = document.createElement("a"); a.href = "tel:+34" + C.telefono.replace(/\D/g, ""); a.textContent = C.telefono; $("directo").append("O llámanos: ", a); }
+if (C.telefono) { // teléfono visible y pulsable
+  const a = document.createElement("a"); a.href = "tel:+34" + C.telefono.replace(/\D/g, ""); a.textContent = C.telefono; $("directo").append("O llámanos: ", a); }
 $("fcont").addEventListener("submit", e => {
   e.preventDefault();
   const q0 = [...document.querySelectorAll("#fcont input[type=checkbox]:checked")].map(c => c.value);
   const l = $("lugar"), nota = $("nota").value.trim();
-  const m = `Hola, soy ${$("nombre").value.trim()}. Quiero presupuesto para mis placas solares.\n\nNecesito: ${q0.join(", ") || "que me aconsejéis"}\nMunicipio: ${$("municipio").value.trim()}\nInstalación: ${l.selectedOptions[0].textContent}\nNúmero de placas: ${nf(+$("placas").value)}${q0.includes("Limpieza") ? "\nLimpiezas al año: " + val("vez") : ""}${nota ? "\nNotas: " + nota : ""}`;
+  const m = `Hola, soy ${$("nombre").value.trim()}. Quiero presupuesto para mis placas solares.\n\nNecesito: ${q0.join(", ") || "que me aconsejéis"}\nMunicipio: ${$("municipio").value.trim()}\nInstalación: ${l.selectedOptions[0].textContent}\nNúmero de placas: ${nf(+$("n-placas").value)}${q0.includes("Limpieza") ? "\nLimpiezas al año: " + val("vez") : ""}${nota ? "\nNotas: " + nota : ""}`;
   $("mensaje").value = m; $("listo").hidden = false; $("estado").textContent = "";
   $("acciones").querySelectorAll("a").forEach(a => a.remove());
   const q = encodeURIComponent(m), b = [];
   if (C.whatsapp) b.push(enlace("Enviar por WhatsApp", `https://wa.me/${C.whatsapp}?text=${q}`));
   if (C.email) b.push(enlace("Enviar por correo", `mailto:${C.email}?subject=${encodeURIComponent("Presupuesto para mis placas solares")}&body=${q}`));
   $("acciones").prepend(...b);
-  if (!b.length) $("estado").textContent = "Mensaje preparado. El teléfono y el correo de Solanter se publicarán aquí.";
+  if (!b.length) $("estado").textContent = "Mensaje preparado. Cópialo y guárdalo para cuando abramos.";
   (b[0] || $("copiar")).focus();
 });
 $("copiar").addEventListener("click", async () => {

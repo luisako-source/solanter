@@ -12,13 +12,13 @@ const diaSem = s => fecha(s).toLocaleDateString("es-ES", { weekday: "long" });
 const pct = n => n.toFixed(1).replace(".", ",") + "\u00a0%";
 let mapa, datos, por, actual;
 
-Promise.all(["datos/mapa.json", "datos/semaforo.json"].map(u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status)))).then(([m, d]) => {
+Promise.all(["datos/mapa.json", "datos/semaforo.json"].map(u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(r.status)))).then(([m, d]) => {
   // Si la actualización diaria falla varios días, mejor no enseñar nada
-  if ((Date.now() - fecha(d.fecha)) / 864e5 > 4) return;
+  if ((Date.now() - fecha(d.fecha)) / 864e5 > 4) throw 0;
   mapa = m; datos = d; por = Object.fromEntries(d.municipios.map(x => [x.id, x]));
-  sec.hidden = false; $("ver-polvo").hidden = false;
+  sec.querySelector(".sem-rejilla").hidden = $("sem-nota").hidden = false; $("sem-espera").hidden = true;
   montar();
-}).catch(() => {});
+}).catch(() => { $("sem-espera").textContent = "Ahora mismo no podemos enseñar el mapa. Recarga la página o vuelve en un rato."; });
 
 function montar() {
   const svg = $("mapa"), sel = $("municipio-polvo"), ns = "http://www.w3.org/2000/svg";
