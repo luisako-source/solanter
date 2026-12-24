@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/solanter-icono.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <a class="saltar" href="#calculadora">Saltar a la calculadora</a>
@@ -27,9 +27,11 @@
   <a href="#inicio" class="logo"><img src="img/solanter-fondo-oscuro.svg" alt="Solanter" width="166" height="20"></a>
   <nav aria-label="Principal">
     <a href="#semaforo">Semáforo del polvo</a>
+    <a href="#produccion">¿Producen bien?</a>
     <a href="#servicios">Servicios</a>
     <a href="#revision">Revisión y reparación</a>
     <a href="#seguridad">Seguridad</a>
+    <a href="#cubierta">Test de cubierta</a>
   </nav>
   <a class="btn ambar" href="#contacto">Pedir presupuesto</a>
 </header>
@@ -78,6 +80,17 @@
       </div>
     </div>
     <p id="sem-nota" hidden class="pie-calc">Es una estimación del <span id="fecha-polvo"></span>, no una medición. Sale de los pronósticos públicos de polvo y lluvia de la NOAA y supone que la última lluvia de 5 mm dejó la placa limpia. No ve lo que pasa en tu tejado: pájaros, obras o un camino de tierra ensucian mucho más. La NOAA no avala esta web. Mapa: IGN.</p>
+    <div id="espacio" class="esp">
+      <h3>La Región hoy desde el espacio</h3>
+      <p>Foto de satélite de la NASA. Cuando llega calima, se ve entrar una mancha parda desde África. Mueve la barra para comparar días.</p>
+      <div class="esp-marco"><img id="esp-foto" alt="" crossorigin="anonymous"><svg id="esp-region" aria-hidden="true"></svg></div>
+      <div class="esp-pie">
+        <p id="esp-dia"></p>
+        <input type="range" id="esp-rango" min="0" max="7" value="7" disabled aria-label="Día de la foto">
+        <p id="esp-estado" role="status"></p>
+      </div>
+      <p class="pie-calc">El borde ámbar es la Región de Murcia. Lo blanco son nubes. La foto se hace una vez al día y tarda unas horas en llegar. Imágenes de <a href="https://www.earthdata.nasa.gov/gibs">Global Imagery Browse Services (GIBS)</a>, del programa ESDIS de la NASA, que no avala esta web.</p>
+    </div>
   </div>
 </section>
 
@@ -98,6 +111,7 @@
           <label for="num">Número de placas</label>
           <input type="number" id="num" inputmode="numeric" min="1" max="200000" value="300">
           <input type="range" id="rango" min="0" max="100" value="50" aria-label="Número de placas, deslizador">
+          <button type="button" class="btn claro" id="abrir-tejado">Contarlas en tu tejado desde el aire</button>
         </div>
         <fieldset>
           <legend>¿Cómo están de sucias?</legend>
@@ -131,6 +145,43 @@
       </div>
     </div>
     <p class="pie-calc">Cálculo orientativo con placas de 450 W y 1.600 kWh al año por kWp. El precio final depende del acceso, la altura y el agua disponible. Un panel sucio puede perder entre un 10 y un 30&nbsp;% según <a href="https://www.repsol.es/particulares/asesoramiento-consumo/como-limpiar-placas-solares/">Repsol</a>; con suciedad ligera la pérdida es menor.</p>
+  </div>
+</section>
+
+<dialog id="tejado" aria-labelledby="tj-tit">
+  <div class="tj-cab"><h2 id="tj-tit">Tu tejado desde el aire</h2><button type="button" class="btn claro" id="tj-cerrar">Cerrar</button></div>
+  <form id="tj-buscar"><label for="tj-dir">Dirección</label><input id="tj-dir" autocomplete="street-address" placeholder="Calle, número y municipio"><button class="btn marino">Buscar</button><button type="button" class="btn claro" id="tj-aqui">Estoy aquí</button></form>
+  <div id="tj-mapa"></div>
+  <p id="tj-estado" role="status">Busca tu dirección y acércate hasta ver las placas.</p>
+  <div class="acciones"><button type="button" class="btn ambar" id="tj-usar" disabled>Usar este número</button><button type="button" class="btn claro" id="tj-otro" disabled>Marcar otro grupo</button><button type="button" class="btn claro" id="tj-deshacer" disabled>Deshacer</button></div>
+  <p class="tj-nota">Es la foto aérea oficial del IGN, no una imagen en directo: si tus placas son nuevas, puede que no salgan. Marca solo las placas, sin los pasillos. La cuenta es aproximada.</p>
+</dialog>
+
+<section class="prod" id="produccion">
+  <div class="ancho">
+    <h2>¿Tus placas producen lo que deberían?</h2>
+    <p class="entrada">Mira en la aplicación del inversor cuántos kWh produjeron el mes pasado. Te decimos si es normal en tu municipio.</p>
+    <div class="calc-rejilla">
+      <form id="fprod" novalidate>
+        <div class="campo"><label for="pr-mun">Municipio</label><select id="pr-mun"></select></div>
+        <div class="campo"><label for="pr-mes">Mes</label><select id="pr-mes"></select></div>
+        <div class="campo"><label for="pr-kwp">Potencia instalada, en kWp</label><input id="pr-kwp" inputmode="decimal" placeholder="Por ejemplo, 5,4"></div>
+        <div class="campo"><label for="pr-kwh">kWh producidos ese mes</label><input id="pr-kwh" inputmode="decimal" placeholder="Producción, no consumo"></div>
+        <div class="campo"><label for="pr-ori">Cómo están puestas</label><select id="pr-ori"><option value="sur">Inclinadas hacia el sur</option><option value="plana">Casi planas</option><option value="eo">Hacia el este y el oeste</option></select></div>
+        <div class="campo"><label for="pr-luz">Valor de cada kWh, en euros</label><input id="pr-luz" inputmode="decimal" value="0,15"></div>
+        <button class="btn marino" type="submit">Comprobar</button>
+        <p id="pr-error" role="alert"></p>
+      </form>
+      <div class="veredicto-caja" id="pr-res" tabindex="-1" hidden>
+        <p class="cifra dos" id="pr-tit"></p>
+        <div class="pr-barra" aria-hidden="true"><i id="pr-banda"></i><b id="pr-marca"></b></div>
+        <dl><div><dt>Lo esperable ese mes</dt><dd id="pr-esp"></dd></div><div><dt>Lo que produjo la tuya</dt><dd id="pr-real"></dd></div></dl>
+        <p id="pr-eur"></p>
+        <p id="pr-que"></p>
+        <a class="btn ambar" href="#contacto" id="pr-pedir">Pedir una revisión</a>
+      </div>
+    </div>
+    <p class="pie-calc">Lo esperable se calcula con el sol de 2006 a 2025 según <a href="https://power.larc.nasa.gov/">NASA POWER</a> y un 14&nbsp;% de pérdidas normales del sistema. No tiene en cuenta el tiempo que hizo ese mes, las sombras ni la edad de tus placas. Sirve para saber si merece la pena mirarlas, no para reclamar una avería.</p>
   </div>
 </section>
 
@@ -275,6 +326,22 @@
   </div>
 </section>
 
+<section class="cub" id="cubierta">
+  <div class="ancho">
+    <h2>¿Se puede subir con seguridad a la cubierta de tu nave?</h2>
+    <p class="entrada">Siete preguntas. Al final te llevas la lista de lo que conviene resolver antes de que suba nadie, nosotros incluidos.</p>
+    <form id="fcub"><div id="cub-preg"></div><button class="btn marino grande" type="submit">Ver la lista</button></form>
+    <div class="veredicto-caja" id="cub-res" tabindex="-1" hidden>
+      <p class="cifra dos" id="cub-tit"></p>
+      <div id="cub-parar"><h3>Antes de que suba nadie</h3><ul></ul></div>
+      <div id="cub-rev"><h3>Por revisar</h3><ul></ul></div>
+      <div class="acciones"><a class="btn ambar" href="#contacto" id="cub-pedir">Pedir presupuesto con esta lista</a><button type="button" class="btn claro" id="cub-copiar">Copiar la lista</button></div>
+      <p id="cub-estado" role="status"></p>
+    </div>
+    <p class="pie-calc">Es una orientación. No sustituye a la evaluación de riesgos ni dice que una cubierta sea segura. Se apoya en el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1997-8669">Real Decreto 486/1997</a>, sobre lugares de trabajo, y en el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1997-17824">Real Decreto 1215/1997</a>, que da prioridad a la protección colectiva en los trabajos en altura.</p>
+  </div>
+</section>
+
 <section class="paso">
   <div class="ancho">
     <h2>Qué pasa desde que nos escribes</h2>
@@ -344,9 +411,13 @@
     <a href="#inicio">Volver arriba</a>
   </div>
 </footer>
-<script src="js/config.js?v=3"></script>
-<script src="js/legal.js?v=3"></script>
-<script src="js/app.js?v=3"></script>
-<script src="js/semaforo.js?v=3"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/legal.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
+<script src="js/semaforo.js?v=4"></script>
+<script src="js/espacio.js?v=4"></script>
+<script src="js/produccion.js?v=4"></script>
+<script src="js/tejado.js?v=4"></script>
+<script src="js/cubierta.js?v=4"></script>
 </body>
 </html>

@@ -12,6 +12,13 @@ Web estática, sin compilación. Se publica tal cual con GitHub Pages (rama `mai
 
 El mapa sale de [es-atlas](https://github.com/martgnz/es-atlas) (MIT), con límites municipales del IGN (CC BY 4.0).
 
+## Otras herramientas
+
+- `js/espacio.js`: foto diaria de satélite de NASA GIBS. Se descarga en el navegador de quien visita la web.
+- `js/produccion.js`: compara la producción de un mes con la esperable. Los datos están en `datos/produccion.json` y se generan una sola vez con `semaforo/produccion.py` (NASA POWER y pvlib).
+- `js/tejado.js`: cuenta placas sobre la ortofoto PNOA del IGN. Usa Leaflet, copiado en `lib/leaflet`, y el buscador de CartoCiudad.
+- `js/cubierta.js`: preguntas y respuestas del test de cubierta para naves.
+
 ## Para abrir la web
 
 1. Rellenar `js/config.js`: teléfono, WhatsApp, correo y titular. El aviso de «todavía no hemos empezado» desaparece solo, y salen los enlaces legales.
@@ -20,6 +27,6 @@ El mapa sale de [es-atlas](https://github.com/martgnz/es-atlas) (MIT), con lími
 4. Poner el dominio propio en Settings > Pages y cambiar la dirección de `og:image` en `index.html`.
 5. Quitar la línea `noindex` de `index.html` para que Google la encuentre.
 
-Al cambiar un archivo de `css` o `js`, sube el número de `?v=3` en los HTML para que los móviles no usen la copia antigua.
+Al cambiar un archivo de `css` o `js`, sube el número de `?v=4` en los HTML para que los móviles no usen la copia antigua.
 
 Para verla en local: `python3 -m http.server` y abrir `http://localhost:8000`.

@@ -23,6 +23,7 @@ window.SOLANTER = {
 
   // Supuestos de la calculadora
   kwpPorPlaca: 0.45,
+  m2PorPlaca: 2.0,
   kwhPorKwp: 1600,
   precioLuz: { vivienda: 0.15, nave: 0.10, planta: 0.04 }
 };
