@@ -181,13 +181,14 @@ const enlace = (txt, href) => { const a = document.createElement("a"); a.classNa
 if (C.telefono) { const a = document.createElement("a"); a.href = "tel:+34" + C.telefono.replace(/\D/g, ""); a.textContent = C.telefono; $("directo").append("O llámanos: ", a); }
 $("fcont").addEventListener("submit", e => {
   e.preventDefault();
+  const q0 = [...document.querySelectorAll("#fcont input[type=checkbox]:checked")].map(c => c.value);
   const l = $("lugar"), nota = $("nota").value.trim();
-  const m = `Hola, soy ${$("nombre").value.trim()}. Quiero presupuesto para limpiar mis placas solares.\n\nMunicipio: ${$("municipio").value.trim()}\nInstalación: ${l.selectedOptions[0].textContent}\nNúmero de placas: ${nf(+$("placas").value)}\nLimpiezas al año: ${val("vez")}${nota ? "\nNotas: " + nota : ""}`;
+  const m = `Hola, soy ${$("nombre").value.trim()}. Quiero presupuesto para mis placas solares.\n\nNecesito: ${q0.join(", ") || "que me aconsejéis"}\nMunicipio: ${$("municipio").value.trim()}\nInstalación: ${l.selectedOptions[0].textContent}\nNúmero de placas: ${nf(+$("placas").value)}${q0.includes("Limpieza") ? "\nLimpiezas al año: " + val("vez") : ""}${nota ? "\nNotas: " + nota : ""}`;
   $("mensaje").value = m; $("listo").hidden = false; $("estado").textContent = "";
   $("acciones").querySelectorAll("a").forEach(a => a.remove());
   const q = encodeURIComponent(m), b = [];
   if (C.whatsapp) b.push(enlace("Enviar por WhatsApp", `https://wa.me/${C.whatsapp}?text=${q}`));
-  if (C.email) b.push(enlace("Enviar por correo", `mailto:${C.email}?subject=${encodeURIComponent("Presupuesto de limpieza de placas")}&body=${q}`));
+  if (C.email) b.push(enlace("Enviar por correo", `mailto:${C.email}?subject=${encodeURIComponent("Presupuesto para mis placas solares")}&body=${q}`));
   $("acciones").prepend(...b);
   if (!b.length) $("estado").textContent = "Mensaje preparado. El teléfono y el correo de Solanter se publicarán aquí.";
   (b[0] || $("copiar")).focus();
@@ -197,10 +198,13 @@ $("copiar").addEventListener("click", async () => {
   catch { $("mensaje").select(); $("estado").textContent = "Mensaje seleccionado. Cópialo con el menú de tu dispositivo."; }
 });
 
+$("averia").addEventListener("click", () => { $("q-limpieza").checked = false; $("q-revision").checked = $("q-reparacion").checked = true; });
+$("pasar").addEventListener("click", () => { $("q-limpieza").checked = true; });
+
 /* ---------- Datos para buscadores ---------- */
 const ld = document.createElement("script"); ld.type = "application/ld+json";
 ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": [
-  { "@type": "Service", name: "Limpieza de placas solares", serviceType: "Limpieza y mantenimiento de instalaciones fotovoltaicas", areaServed: { "@type": "AdministrativeArea", name: "Región de Murcia" }, provider: { "@type": "Organization", name: "Solanter", ...(C.telefono && { telephone: C.telefono }), ...(C.email && { email: C.email }) } },
+  { "@type": "Service", name: "Limpieza y mantenimiento de placas solares", serviceType: ["Limpieza de placas solares", "Revisión visual de instalaciones fotovoltaicas"], areaServed: { "@type": "AdministrativeArea", name: "Región de Murcia" }, provider: { "@type": "Organization", name: "Solanter", ...(C.telefono && { telephone: C.telefono }), ...(C.email && { email: C.email }) } },
   { "@type": "FAQPage", mainEntity: [...document.querySelectorAll("#faq details")].map(d => ({ "@type": "Question", name: d.querySelector("summary").textContent, acceptedAnswer: { "@type": "Answer", text: d.querySelector("p").textContent } })) }
 ] });
 document.head.append(ld);
