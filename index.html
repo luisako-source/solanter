@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Solanter: limpieza de placas solares en Murcia</title>
+<meta name="claude:search" content="Web comercial de Solanter, limpieza y mantenimiento de placas solares en la Región de Murcia. Portada interactiva en la que se limpia el polvo de un panel con un cepillo, calculadora de precio y de energía perdida, servicios, método, preguntas frecuentes y formulario para pedir presupuesto. Azul marino, ámbar y ocre.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Limpieza de placas solares en viviendas, naves y plantas en suelo de toda la Región de Murcia. Agua desionizada y cepillo suave. Calcula el precio en un minuto.">
+<!-- Quitar esta línea cuando la web tenga contacto, aviso legal y dominio propio -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Solanter">
+<meta property="og:title" content="Limpieza de placas solares en la Región de Murcia">
+<meta property="og:description" content="Limpia el polvo de la portada y calcula cuánto cuesta limpiar tus placas.">
+<meta property="og:image" content="https://luisako-source.github.io/solanter-web/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/solanter-icono.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="saltar" href="#calculadora">Saltar a la calculadora</a>
+
+<header class="cab">
+  <a href="#inicio" class="logo"><img src="img/solanter-fondo-oscuro.svg" alt="Solanter" width="166" height="20"></a>
+  <nav aria-label="Principal">
+    <a href="#servicios">Servicios</a>
+    <a href="#metodo">Cómo limpiamos</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="btn ambar" href="#contacto">Pedir presupuesto</a>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <canvas id="placas" aria-hidden="true"></canvas>
+  <canvas id="polvo" aria-hidden="true"></canvas>
+  <div class="hero-txt">
+    <h1>Limpieza de placas solares en la Región de Murcia</h1>
+    <p>El polvo y la calima tapan el sol que tus placas ya podrían estar aprovechando. Las limpiamos en viviendas, naves y plantas en suelo.</p>
+    <a class="btn ambar grande" href="#calculadora">Calcular mi precio</a>
+  </div>
+  <div class="hero-pie">
+    <p><span id="pista">Arrastra el cepillo y limpia el resto.</span> <output id="limpio"></output></p>
+    <button type="button" id="todo">Limpiar todo</button>
+  </div>
+</section>
+
+<section class="calc" id="calculadora">
+  <div class="ancho">
+    <h2>Calcula cuánto cuesta y cuánto estás dejando de producir</h2>
+    <div class="calc-rejilla">
+      <form id="fcalc">
+        <fieldset>
+          <legend>¿Dónde están tus placas?</legend>
+          <div class="opciones">
+            <label><input type="radio" name="tipo" id="t-vivienda" value="vivienda"><span>Vivienda</span></label>
+            <label><input type="radio" name="tipo" id="t-nave" value="nave" checked><span>Nave o finca</span></label>
+            <label><input type="radio" name="tipo" id="t-planta" value="planta"><span>Planta en suelo</span></label>
+          </div>
+        </fieldset>
+        <div class="campo">
+          <label for="num">Número de placas</label>
+          <input type="number" id="num" inputmode="numeric" min="1" max="200000" value="300">
+          <input type="range" id="rango" min="0" max="100" value="50" aria-label="Número de placas, deslizador">
+        </div>
+        <fieldset>
+          <legend>¿Cómo están de sucias?</legend>
+          <div class="opciones suciedad">
+            <label><input type="radio" name="suc" id="s-3" value="3"><span><i class="m m1"></i>Velo ligero<small>pierden un 3&nbsp;%</small></span></label>
+            <label><input type="radio" name="suc" id="s-10" value="10" checked><span><i class="m m2"></i>Polvo visible<small>pierden un 10&nbsp;%</small></span></label>
+            <label><input type="radio" name="suc" id="s-20" value="20"><span><i class="m m3"></i>Costra<small>pierden un 20&nbsp;%</small></span></label>
+          </div>
+        </fieldset>
+        <div class="campo corto">
+          <label for="luz">Valor de cada kWh, en euros</label>
+          <input type="text" id="luz" inputmode="decimal" value="0,10">
+        </div>
+      </form>
+      <div class="res" aria-live="polite">
+        <p class="res-t">Una limpieza te costaría</p>
+        <p class="cifra" id="r-precio">900 a 1.500 €</p>
+        <p class="nota" id="r-nota"></p>
+        <p class="res-t">Con esa suciedad todo el año dejas de producir</p>
+        <p class="cifra dos" id="r-kwh">21.600 kWh</p>
+        <p class="nota" id="r-eur"></p>
+        <a class="btn marino" href="#contacto" id="pasar">Pedir presupuesto con estos datos</a>
+      </div>
+    </div>
+    <p class="pie-calc">Cálculo orientativo, sin IVA, con placas de 450 W y 1.600 kWh al año por kWp. El precio final depende del acceso, la altura y el agua disponible. Un panel sucio puede perder entre un 10 y un 30&nbsp;% según <a href="https://www.repsol.es/particulares/asesoramiento-consumo/como-limpiar-placas-solares/">Repsol</a>; con suciedad ligera la pérdida es menor.</p>
+  </div>
+</section>
+
+<section class="serv" id="servicios">
+  <h2 class="ancho">De doce placas en un tejado a una planta entera</h2>
+  <div class="escenas">
+    <article>
+      <svg viewBox="0 0 420 270" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 176 70 140l60 26 90-48 80 44 120-30v138H0z" fill="#B9C9D6"/>
+        <path d="M0 214h420v56H0z" fill="#D2A875"/>
+        <path d="M96 150h212v72H96z" fill="#fff"/><path d="M80 152 128 84h148l48 68z" fill="#C4663F"/>
+        <g fill="#0B2545"><path d="m139 92-31 48h42l22-48zM177 92l-21 48h43l9-48zM213 92l-8 48h43l-4-48z"/></g>
+        <g stroke="#7E95AD" stroke-width="1.5"><path d="M124 116h122M129 140l26-48M178 140l14-48M227 140l1-48"/></g>
+        <path d="M122 176h28v46h-28z" fill="#0B2545"/><path d="M178 174h36v24h-36zM240 174h36v24h-36z" fill="#9DB4C7"/>
+        <path d="M356 222v-52" stroke="#7A5836" stroke-width="7"/><circle cx="356" cy="158" r="30" fill="#5E7F4E"/>
+        <g fill="#F5A300"><circle cx="346" cy="154" r="5"/><circle cx="364" cy="164" r="5"/><circle cx="360" cy="144" r="5"/></g>
+      </svg>
+      <h3>Viviendas</h3>
+      <p>Tejados con autoconsumo, desde unas pocas placas. Se limpia desde el suelo con pértiga siempre que la altura lo permite.</p>
+      <p class="precio">De 5 a 10 € por placa</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 420 270" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 132 90 160l90-34 110 40 130-44v148H0z" fill="#B9C9D6"/>
+        <path d="M0 214h420v56H0z" fill="#D2A875"/>
+        <path d="M36 134h348v90H36z" fill="#fff"/><path d="M24 136 68 78h284l44 58z" fill="#8FA3B4"/>
+        <g id="nv" fill="#0B2545"><path d="M76 86h42l-12 20H61zM126 86h42l-6 20h-46zM176 86h42l-1 20h-45zM226 86h42l6 20h-46zM276 86h42l12 20h-45z"/><path d="M57 111h46l-12 20H42zM112 111h47l-6 20h-51zM169 111h48l-1 20h-53zM227 111h48l6 20h-52zM286 111h47l14 20h-51z"/></g>
+        <path d="M66 160h76v64H66z" fill="#0B2545"/><path d="M66 174h76M66 188h76M66 202h76" stroke="#3B5678" stroke-width="2"/>
+        <path d="M176 160h76v64h-76z" fill="#0B2545"/><path d="M176 174h76M176 188h76M176 202h76" stroke="#3B5678" stroke-width="2"/>
+        <path d="M290 164h62v26h-62z" fill="#9DB4C7"/>
+      </svg>
+      <h3>Naves y fincas</h3>
+      <p>Industria, cooperativas y explotaciones agrícolas. Nos ajustamos a tu horario para no parar la actividad.</p>
+      <p class="precio">De 3 a 5 € por placa</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 420 270" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 122 120 166l100-30 100 24 100-34v144H0z" fill="#B9C9D6"/>
+        <path d="M0 170h420v100H0z" fill="#D2A875"/>
+        <g stroke="#6B7C8C" stroke-width="4"><path d="M70 186v16M180 186v16M290 186v16M390 186v16M40 220v26M170 220v26M300 220v26"/></g>
+        <g fill="#0B2545"><path d="M30 164h400l-10 24H16z"/><path d="M12 204h420v32H-6z"/></g>
+        <g stroke="#7E95AD" stroke-width="1.5" fill="none"><path d="M24 176h400M88 164l-8 24M148 164l-6 24M208 164l-4 24M268 164l-3 24M328 164l-2 24M388 164l-1 24M2 220h420M84 204l-10 32M160 204l-7 32M236 204l-5 32M312 204l-3 32M388 204l-1 32"/></g>
+        <path d="M210 150h110" stroke="#0B2545" stroke-width="6"/><path d="M206 144h20v58h-20z" fill="#F5A300"/>
+        <path d="M312 118h52v34h-52z" fill="#fff" stroke="#0B2545" stroke-width="5"/><path d="M300 150h88v26h-88z" fill="#0B2545"/><circle cx="318" cy="182" r="17" fill="#26364A"/><circle cx="372" cy="186" r="12" fill="#26364A"/><circle cx="318" cy="182" r="6" fill="#F5A300"/><circle cx="372" cy="186" r="4" fill="#F5A300"/>
+      </svg>
+      <h3>Plantas en suelo</h3>
+      <p>Para propietarios y empresas de operación y mantenimiento. Limpieza por filas, planificada por zonas y por fechas.</p>
+      <p class="precio">Precio por MW, según la planta</p>
+    </article>
+  </div>
+</section>
+
+<section class="met" id="metodo">
+  <div class="ancho">
+    <h2>Una mala limpieza puede dejarte sin garantía</h2>
+    <p class="entrada">Seguimos lo que piden los fabricantes. REC, por ejemplo, anula la garantía de sus paneles si se limpian con hidrolimpiadora o vapor.</p>
+    <table>
+      <thead><tr><td></td><th scope="col">Lo que hacemos</th><th scope="col">Lo que evitamos</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Agua</th><td>Desionizada: se seca sin dejar cal</td><td>Agua dura del grifo, que deja cercos blancos</td></tr>
+        <tr><th scope="row">Presión</th><td>Caudal suave, como una manguera de casa</td><td>Hidrolimpiadora y vapor</td></tr>
+        <tr><th scope="row">Cepillo</th><td>Cerda blanda que no raya el vidrio</td><td>Estropajos y rascadores</td></tr>
+        <tr><th scope="row">Momento</th><td>Con la placa fría, a primera hora</td><td>Agua fría sobre un vidrio ardiendo a mediodía</td></tr>
+        <tr><th scope="row">Producto</th><td>Solo agua; jabón suave si hay grasa</td><td>Ácidos, lejía y detergentes alcalinos</td></tr>
+      </tbody>
+    </table>
+    <p class="fuente">Fuente: <a href="https://www.recgroup.com/sites/default/files/documents/quick_guide_cleaning_es.pdf">guía de limpieza de REC Group (PDF)</a>. Cada fabricante tiene la suya y miramos la de tus placas antes de empezar.</p>
+  </div>
+</section>
+
+<section class="paso">
+  <div class="ancho">
+    <h2>Qué pasa desde que nos escribes</h2>
+    <ol>
+      <li><h3>Nos cuentas qué tienes</h3><p>Número de placas, dónde están y, si puedes, un par de fotos.</p></li>
+      <li><h3>Te damos un precio cerrado</h3><p>Por escrito, con lo que incluye. Si hace falta verlo antes, vamos.</p></li>
+      <li><h3>Limpiamos con la placa fría</h3><p>Acordamos el día. En tejados, con los medios de seguridad que pida la cubierta.</p></li>
+      <li><h3>Ves el resultado</h3><p>Te enviamos fotos de antes y después, y te avisamos si vemos una placa rota o un cable suelto.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="preg" id="preguntas">
+  <div class="ancho">
+    <h2>Preguntas frecuentes</h2>
+    <div id="faq">
+      <details open><summary>¿Cada cuánto hay que limpiar las placas?</summary><p>Lo habitual es una o dos veces al año. Conviene más a menudo si tienes cerca un camino de tierra, una cantera, una granja o cultivos que levanten polvo, y después de un episodio de calima con lluvia de barro.</p></details>
+      <details><summary>¿No basta con la lluvia?</summary><p>La lluvia fuerte arrastra el polvo suelto. No quita los excrementos de pájaro ni el barro seco, y una llovizna después de la calima ensucia más de lo que limpia. En la Región, además, pasan meses sin llover.</p></details>
+      <details><summary>¿Compensa pagar la limpieza?</summary><p>Depende de lo sucias que estén y de lo que te ahorre cada kWh. Con un velo ligero puede no compensar todavía, y te lo diremos. Haz la cuenta con la <a href="#calculadora">calculadora</a>.</p></details>
+      <details><summary>¿Hay que apagar la instalación?</summary><p>Lo decidimos antes de empezar, según el manual de la instalación y el estado del cableado. Si hay una placa rota o un cable dañado, esa zona no se moja.</p></details>
+      <details><summary>¿Tengo que estar en casa o en la nave?</summary><p>Solo hace falta que podamos entrar y acceder al tejado. El resultado te llega con fotos.</p></details>
+      <details><summary>¿En qué municipios trabajáis?</summary><p>En los 45 de la Región de Murcia: Murcia, Cartagena, Lorca, Molina de Segura, Yecla, Jumilla, Cieza, Caravaca, Águilas, Mazarrón, Torre Pacheco, Fuente Álamo y el resto. Si estás en el límite con Alicante, Albacete o Almería, pregúntanos.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cont" id="contacto">
+  <div class="ancho cont-rejilla">
+    <div>
+      <h2>Pide tu presupuesto</h2>
+      <p id="cont-intro">Rellena estos datos y te preparamos el mensaje. Nada se guarda en esta web.</p>
+      <p id="directo"></p>
+    </div>
+    <form id="fcont">
+      <div class="campo"><label for="nombre">Nombre</label><input id="nombre" autocomplete="name" required></div>
+      <div class="campo"><label for="municipio">Municipio</label><input id="municipio" autocomplete="address-level2" required></div>
+      <div class="campo"><label for="lugar">Tipo de instalación</label><select id="lugar"><option value="vivienda">Vivienda</option><option value="nave" selected>Nave o finca</option><option value="planta">Planta en suelo</option></select></div>
+      <div class="campo"><label for="placas">Número de placas</label><input id="placas" type="number" inputmode="numeric" min="1" value="300" required></div>
+      <div class="campo todo"><label for="nota">Algo que debamos saber (opcional)</label><textarea id="nota" rows="3" placeholder="Altura, acceso, toma de agua, última limpieza"></textarea></div>
+      <button class="btn marino" type="submit">Preparar mensaje</button>
+      <div class="todo" id="listo" hidden>
+        <label for="mensaje">Tu mensaje</label>
+        <textarea id="mensaje" rows="7" readonly></textarea>
+        <div class="acciones" id="acciones"><button type="button" class="btn marino" id="copiar">Copiar mensaje</button></div>
+        <p id="estado" role="status"></p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <img src="img/solanter-fondo-oscuro.svg" alt="Solanter" width="250" height="30">
+    <p>Limpieza y mantenimiento solar en la Región de Murcia</p>
+    <a href="#inicio">Volver arriba</a>
+  </div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
