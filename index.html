@@ -74,18 +74,26 @@
             <label><input type="radio" name="suc" id="s-20" value="20"><span><i class="m m3"></i>Costra<small>pierden un 20&nbsp;%</small></span></label>
           </div>
         </fieldset>
+        <fieldset>
+          <legend>¿Cuántas limpiezas al año?</legend>
+          <div class="opciones dos">
+            <label><input type="radio" name="vez" id="v-1" value="1" checked><span>Una</span></label>
+            <label><input type="radio" name="vez" id="v-2" value="2"><span>Dos</span></label>
+          </div>
+        </fieldset>
         <div class="campo corto">
           <label for="luz">Valor de cada kWh, en euros</label>
           <input type="text" id="luz" inputmode="decimal" value="0,10">
         </div>
       </form>
       <div class="res" aria-live="polite">
-        <p class="res-t">Una limpieza te costaría</p>
+        <p class="res-t" id="r-tit">Una limpieza te costaría</p>
         <p class="cifra" id="r-precio">900 a 1.500 €</p>
         <p class="nota" id="r-nota"></p>
         <p class="res-t">Con esa suciedad todo el año dejas de producir</p>
         <p class="cifra dos" id="r-kwh">21.600 kWh</p>
         <p class="nota" id="r-eur"></p>
+        <p class="veredicto" id="r-ver"></p>
         <a class="btn marino" href="#contacto" id="pasar">Pedir presupuesto con estos datos</a>
       </div>
     </div>
@@ -109,7 +117,7 @@
       </svg>
       <h3>Viviendas</h3>
       <p>Tejados con autoconsumo, desde unas pocas placas. Se limpia desde el suelo con pértiga siempre que la altura lo permite.</p>
-      <p class="precio">De 5 a 10 € por placa</p>
+      <p class="precio">De 5 a 10 € por placa, mínimo 90 €</p>
     </article>
     <article>
       <svg viewBox="0 0 420 270" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
@@ -178,6 +186,7 @@
     <div id="faq">
       <details open><summary>¿Cada cuánto hay que limpiar las placas?</summary><p>Lo habitual es una o dos veces al año. Conviene más a menudo si tienes cerca un camino de tierra, una cantera, una granja o cultivos que levanten polvo, y después de un episodio de calima con lluvia de barro.</p></details>
       <details><summary>¿No basta con la lluvia?</summary><p>La lluvia fuerte arrastra el polvo suelto. No quita los excrementos de pájaro ni el barro seco, y una llovizna después de la calima ensucia más de lo que limpia. En la Región, además, pasan meses sin llover.</p></details>
+      <details><summary>¿Puedo limpiarlas yo?</summary><p>Si llegas desde el suelo, sí: agua sin cal, cepillo blando, sin presión y con la placa fría. Subir a un tejado sin arnés ni línea de vida no merece el riesgo. Tampoco pises nunca las placas, porque se pueden agrietar sin que se vea.</p></details>
       <details><summary>¿Compensa pagar la limpieza?</summary><p>Depende de lo sucias que estén y de lo que te ahorre cada kWh. Con un velo ligero puede no compensar todavía, y te lo diremos. Haz la cuenta con la <a href="#calculadora">calculadora</a>.</p></details>
       <details><summary>¿Hay que apagar la instalación?</summary><p>Lo decidimos antes de empezar, según el manual de la instalación y el estado del cableado. Si hay una placa rota o un cable dañado, esa zona no se moja.</p></details>
       <details><summary>¿Tengo que estar en casa o en la nave?</summary><p>Solo hace falta que podamos entrar y acceder al tejado. El resultado te llega con fotos.</p></details>

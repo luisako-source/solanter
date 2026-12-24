@@ -154,18 +154,22 @@ const deRango = r => { const [a, b] = TOPE[val("tipo")], n = a * (b / a) ** (r /
 const euro = n => n.toFixed(2).replace(".", ",");
 
 function calcular() {
-  const tipo = val("tipo"), n = Math.max(0, Math.floor(+$("num").value || 0)), p = C.precios[tipo];
+  const tipo = val("tipo"), n = Math.max(0, Math.floor(+$("num").value || 0)), p = C.precios[tipo], v = +val("vez"), min = C.minimo[tipo] || 0;
+  const de = p && Math.max(min, p[0] * n) * v, a = p && Math.max(min, p[1] * n) * v;
   const luz = parseFloat($("luz").value.replace(",", ".")) || 0, kwp = n * C.kwpPorPlaca, kwh = kwp * C.kwhPorKwp * val("suc") / 100;
-  $("r-precio").textContent = !n ? "Pon tus placas" : p ? `${nf(p[0] * n)} a ${nf(p[1] * n)} €` : "Precio a medida";
-  $("r-nota").textContent = !n ? "" : p ? `Entre ${p[0]} y ${p[1]} € por placa.${tipo === "vivienda" ? " Puede haber un mínimo por desplazamiento." : ""}` : `Tu planta ronda los ${kwp >= 1000 ? (kwp / 1000).toFixed(1).replace(".", ",") + " MW" : nf(kwp) + " kW"}. Lo calculamos por MW, según filas, accesos y agua.`;
+  $("r-precio").textContent = !n ? "Pon tus placas" : p ? de === a ? `${nf(de)}\u00a0€` : `${nf(de)} a ${nf(a)}\u00a0€` : "Precio a medida";
+  $("r-nota").textContent = !n ? "" : p ? `Entre ${p[0]} y ${p[1]} € por placa.${min ? ` Mínimo de ${min} € por visita.` : ""}` : `Tu planta ronda los ${kwp >= 1000 ? (kwp / 1000).toFixed(1).replace(".", ",") + " MW" : nf(kwp) + " kW"}. Lo calculamos por MW, según filas, accesos y agua.`;
   $("r-kwh").textContent = `${nf(red(kwh))} kWh`;
   $("r-eur").textContent = luz ? `Son unos ${nf(red(kwh * luz))} € al año a ${euro(luz)} € el kWh.` : "Pon el valor del kWh para verlo en euros.";
+  $("r-tit").textContent = v === 1 ? "Una limpieza te costaría" : "Dos limpiezas al año te costarían";
+  const pierde = kwh * luz;
+  $("r-ver").textContent = !n || !luz || !p ? "" : pierde > a ? "Pierdes más de lo que cuesta limpiar." : pierde < de ? "Pierdes menos de lo que cuesta limpiar. Puedes esperar." : "Está en el límite. Mándanos una foto y te decimos si merece la pena.";
   $("lugar").value = tipo; if (n) $("placas").value = n;
 }
 document.querySelectorAll("input[name=tipo]").forEach(r => r.addEventListener("change", () => {
   const t = val("tipo"); $("num").value = INICIO[t]; $("luz").value = euro(C.precioLuz[t]); $("rango").value = aRango(INICIO[t]); calcular();
 }));
-document.querySelectorAll("input[name=suc]").forEach(r => r.addEventListener("change", calcular));
+document.querySelectorAll("input[name=suc],input[name=vez]").forEach(r => r.addEventListener("change", calcular));
 $("num").addEventListener("input", () => { $("rango").value = aRango(+$("num").value || 1); calcular(); });
 $("rango").addEventListener("input", () => { $("num").value = deRango(+$("rango").value); calcular(); });
 $("luz").addEventListener("input", calcular);
@@ -178,7 +182,7 @@ if (C.telefono) { const a = document.createElement("a"); a.href = "tel:+34" + C.
 $("fcont").addEventListener("submit", e => {
   e.preventDefault();
   const l = $("lugar"), nota = $("nota").value.trim();
-  const m = `Hola, soy ${$("nombre").value.trim()}. Quiero presupuesto para limpiar mis placas solares.\n\nMunicipio: ${$("municipio").value.trim()}\nInstalación: ${l.selectedOptions[0].textContent}\nNúmero de placas: ${nf(+$("placas").value)}${nota ? "\nNotas: " + nota : ""}`;
+  const m = `Hola, soy ${$("nombre").value.trim()}. Quiero presupuesto para limpiar mis placas solares.\n\nMunicipio: ${$("municipio").value.trim()}\nInstalación: ${l.selectedOptions[0].textContent}\nNúmero de placas: ${nf(+$("placas").value)}\nLimpiezas al año: ${val("vez")}${nota ? "\nNotas: " + nota : ""}`;
   $("mensaje").value = m; $("listo").hidden = false; $("estado").textContent = "";
   $("acciones").querySelectorAll("a").forEach(a => a.remove());
   const q = encodeURIComponent(m), b = [];
