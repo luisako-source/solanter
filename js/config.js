@@ -1,5 +1,6 @@
 // Datos que cambian. Edita solo este archivo.
 // Mientras falten teléfono, WhatsApp y correo, la web avisa de que aún no ha abierto.
+// Al rellenarlos sale sola la barra fija de abajo, con un botón por cada dato.
 window.SOLANTER = {
   telefono: "",   // ejemplo: "968 000 000"
   whatsapp: "",   // solo cifras con prefijo, ejemplo: "34600000000"

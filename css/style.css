@@ -226,3 +226,14 @@ footer img{height:auto}footer a{padding:10px 0}footer p{margin-right:auto}
   tbody td:nth-child(3)::before{content:"Evitamos: "}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* El logo vuelve al principio: zona de toque de 44 px o más */
+.logo{display:inline-flex;align-items:center;min-height:48px}
+/* Barra fija de contacto */
+.barra{position:fixed;inset:auto 0 0;z-index:9;display:flex;justify-content:center;background:var(--ambar);border-top:2px solid var(--marino);padding-bottom:env(safe-area-inset-bottom)}
+.barra a{flex:1 1 0;max-width:340px;min-height:56px;display:flex;align-items:center;justify-content:center;gap:9px;color:var(--marino);font-weight:600;text-decoration:none}
+.barra a+a{border-left:2px solid var(--marino)}.barra a:hover,.barra a:active{background:var(--marino);color:#fff}.barra a:focus-visible{outline:3px solid var(--marino);outline-offset:-6px}
+.barra svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.barra small{font-size:15px;font-weight:400}
+.con-barra{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+@media(max-width:900px){.barra small{display:none}}
+@media(max-width:380px){.barra a{gap:5px;font-size:14px}.barra svg{width:18px}}

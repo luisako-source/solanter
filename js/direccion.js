@@ -34,7 +34,7 @@ async function ir(o) {
 async function abrir(lat, lng, exacto, nombre, muni) {
   caja.blur(); $("c3-dir").textContent = nombre.toLowerCase().replace(/(^|[\s(,/])\p{L}/gu, s => s.toUpperCase()).replace(/ (De|Del|La|Las|Los|El|Y)(?= )/g, s => s.toLowerCase()); if (muni) $("municipio").value = muni;
   $("c3-estado").textContent = "Preparando tu tejado…"; $("c3-panel").hidden = true; dlg.showModal();
-  try { await (await import("./casa3d.js?v=5")).abrir(lat, lng, exacto); }
+  try { await (await import("./casa3d.js?v=6")).abrir(lat, lng, exacto); }
   catch (e) { console.error(e); $("c3-estado").textContent = "Tu navegador no ha podido abrir el 3D. Prueba con otro o usa la calculadora."; }
 }
 $("mas-cerca").addEventListener("click", () => setTimeout(() => caja.focus(), 600));

@@ -216,3 +216,8 @@ ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": [
 ] });
 document.head.append(ld);
 }
+
+// El logo vuelve al principio de la página
+document.querySelectorAll(".logo").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault(); history.replaceState(null, "", location.pathname + location.search); scrollTo(0, 0);
+}));

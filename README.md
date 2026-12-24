@@ -28,6 +28,6 @@ El mapa sale de [es-atlas](https://github.com/martgnz/es-atlas) (MIT), con lími
 4. Poner el dominio propio en Settings > Pages y cambiar la dirección de `og:image` en `index.html`.
 5. Quitar la línea `noindex` de `index.html` para que Google la encuentre.
 
-Al cambiar un archivo de `css` o `js`, sube el número de `?v=5` en los HTML para que los móviles no usen la copia antigua.
+Al cambiar un archivo de `css` o `js`, sube el número de `?v=6` en los HTML para que los móviles no usen la copia antigua.
 
 Para verla en local: `python3 -m http.server` y abrir `http://localhost:8000`.
