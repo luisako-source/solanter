@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/solanter-icono.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 <a class="saltar" href="#calculadora">Saltar a la calculadora</a>
@@ -36,15 +36,35 @@
   <a class="btn ambar" href="#contacto">Pedir presupuesto</a>
 </header>
 
+<dialog id="casa3d" aria-labelledby="c3-dir">
+  <div class="c3-vista"><canvas id="c3-lienzo" aria-label="Vista en 3D del tejado con placas solares"></canvas>
+    <div class="c3-cab"><h2 id="c3-dir"></h2><button type="button" class="btn claro" id="c3-cerrar">Cerrar</button></div>
+    <p id="c3-estado" role="status"></p>
+    <p class="c3-fuente">Foto: PNOA CC BY 4.0 scne.es. Edificios: Overture Maps, © OpenStreetMap, IGN y Microsoft</p>
+  </div>
+  <div class="c3-panel" id="c3-panel" hidden>
+    <div class="c3-dos"><div class="c3-num"><span>Placas</span><button type="button" id="c3-menos" aria-label="Menos placas">−</button><b id="c3-n"></b><button type="button" id="c3-mas" aria-label="Más placas">+</button></div>
+    <label class="c3-hora">Sol a las <b id="c3-reloj"></b><input type="range" id="c3-hora" min="0" max="100" value="60"></label></div>
+    <div class="c3-acc"><button type="button" class="btn polvo" id="c3-calima">Traer la calima</button><button type="button" class="btn ambar" id="c3-limpiar">Limpiar</button><div class="c3-carril" aria-hidden="true"><i id="c3-barra"></i></div></div>
+    <dl><div><dt>Con polvo todo el año pierdes</dt><dd id="c3-pierde"></dd></div><div><dt>Limpiarlas una vez cuesta</dt><dd id="c3-cuesta"></dd></div></dl>
+    <button type="button" class="btn ambar grande" id="c3-pedir">Pedir presupuesto</button>
+    <p class="c3-nota">Es una simulación: ni las placas ni la altura del edificio son exactas, y la forma de limpiar depende de tu tejado. Pérdida calculada con un 10&nbsp;%.</p>
+  </div>
+</dialog>
+
 <main>
 <section class="hero" id="inicio">
   <canvas id="placas" aria-hidden="true"></canvas>
   <canvas id="polvo" aria-hidden="true"></canvas>
   <div class="hero-txt">
     <h1>Limpieza y mantenimiento de placas solares en Murcia</h1>
-    <p>Quitamos el polvo y la calima, revisamos el cableado y la instalación, y te pasamos presupuesto si hay que reparar o cambiar alguna placa.</p>
-    <div class="hero-btn"><a class="btn ambar grande" href="#calculadora">Calcular mi precio</a>
-    <a class="btn linea grande" href="#semaforo">Ver el semáforo del polvo</a></div>
+    <p>Escribe tu dirección y mira tu tejado en 3D: el sol de hoy, el polvo cayendo y cuánto cuesta dejar tus placas limpias.</p>
+    <form id="d3" autocomplete="off">
+      <label for="d3-dir">Tu dirección</label>
+      <div class="d3-fila"><input id="d3-dir" role="combobox" aria-expanded="false" aria-controls="d3-lista" aria-autocomplete="list" autocomplete="off" enterkeyhint="search" placeholder="Calle, número y municipio"><button class="btn ambar grande">Ver mi tejado</button><ul id="d3-lista" hidden></ul></div>
+      <p id="d3-aviso" role="status"></p>
+      <p class="d3-otros"><button type="button" id="d3-ejemplo">Ver un ejemplo</button><a href="#calculadora">Calcular mi precio</a><a href="#semaforo">Semáforo del polvo</a></p>
+    </form>
   </div>
   <div class="hero-pie">
     <p><span id="pista">Arrastra el cepillo y limpia el resto.</span> <output id="limpio"></output></p>
@@ -82,7 +102,7 @@
     <p id="sem-nota" hidden class="pie-calc">Es una estimación del <span id="fecha-polvo"></span>, no una medición. Sale de los pronósticos públicos de polvo y lluvia de la NOAA y supone que la última lluvia de 5 mm dejó la placa limpia. No ve lo que pasa en tu tejado: pájaros, obras o un camino de tierra ensucian mucho más. La NOAA no avala esta web. Mapa: IGN.</p>
     <div id="espacio" class="esp">
       <h3>La Región hoy desde el espacio</h3>
-      <p>Foto de satélite de la NASA. Cuando llega calima, se ve entrar una mancha parda desde África. Mueve la barra para comparar días.</p>
+      <p>Foto de satélite de la NASA. Los días de calima, el campo y la costa se ven velados de color pardo. Mueve la barra para comparar días.</p>
       <div class="esp-marco"><img id="esp-foto" alt="" crossorigin="anonymous"><svg id="esp-region" aria-hidden="true"></svg></div>
       <div class="esp-pie">
         <p id="esp-dia"></p>
@@ -90,6 +110,7 @@
         <p id="esp-estado" role="status"></p>
       </div>
       <p class="pie-calc">El borde ámbar es la Región de Murcia. Lo blanco son nubes. La foto se hace una vez al día y tarda unas horas en llegar. Imágenes de <a href="https://www.earthdata.nasa.gov/gibs">Global Imagery Browse Services (GIBS)</a>, del programa ESDIS de la NASA, que no avala esta web.</p>
+      <p class="esp-cerca"><a class="btn marino" href="#inicio" id="mas-cerca">Más cerca: ver mi tejado en 3D</a></p>
     </div>
   </div>
 </section>
@@ -411,13 +432,14 @@
     <a href="#inicio">Volver arriba</a>
   </div>
 </footer>
-<script src="js/config.js?v=4"></script>
-<script src="js/legal.js?v=4"></script>
-<script src="js/app.js?v=4"></script>
-<script src="js/semaforo.js?v=4"></script>
-<script src="js/espacio.js?v=4"></script>
-<script src="js/produccion.js?v=4"></script>
-<script src="js/tejado.js?v=4"></script>
-<script src="js/cubierta.js?v=4"></script>
+<script src="js/config.js?v=5"></script>
+<script src="js/legal.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
+<script src="js/direccion.js?v=5"></script>
+<script src="js/semaforo.js?v=5"></script>
+<script src="js/espacio.js?v=5"></script>
+<script src="js/produccion.js?v=5"></script>
+<script src="js/tejado.js?v=5"></script>
+<script src="js/cubierta.js?v=5"></script>
 </body>
 </html>

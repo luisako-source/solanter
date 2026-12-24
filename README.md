@@ -14,6 +14,7 @@ El mapa sale de [es-atlas](https://github.com/martgnz/es-atlas) (MIT), con lími
 
 ## Otras herramientas
 
+- `js/direccion.js` y `js/casa3d.js`: buscador de la portada y tejado en 3D (Three.js, en `lib/three`). Los edificios están en `datos/edificios`, una celda de 0,01 grados por archivo: altura en decímetros (0 si no se sabe) y contorno en millonésimas de grado. Salen de Overture Maps 2026-12-16, licencia ODbL, y se generan con `semaforo/edificios.py`.
 - `js/espacio.js`: foto diaria de satélite de NASA GIBS. Se descarga en el navegador de quien visita la web.
 - `js/produccion.js`: compara la producción de un mes con la esperable. Los datos están en `datos/produccion.json` y se generan una sola vez con `semaforo/produccion.py` (NASA POWER y pvlib).
 - `js/tejado.js`: cuenta placas sobre la ortofoto PNOA del IGN. Usa Leaflet, copiado en `lib/leaflet`, y el buscador de CartoCiudad.
@@ -27,6 +28,6 @@ El mapa sale de [es-atlas](https://github.com/martgnz/es-atlas) (MIT), con lími
 4. Poner el dominio propio en Settings > Pages y cambiar la dirección de `og:image` en `index.html`.
 5. Quitar la línea `noindex` de `index.html` para que Google la encuentre.
 
-Al cambiar un archivo de `css` o `js`, sube el número de `?v=4` en los HTML para que los móviles no usen la copia antigua.
+Al cambiar un archivo de `css` o `js`, sube el número de `?v=5` en los HTML para que los móviles no usen la copia antigua.
 
 Para verla en local: `python3 -m http.server` y abrir `http://localhost:8000`.
